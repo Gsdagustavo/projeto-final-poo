@@ -18,4 +18,9 @@ public abstract class Subscription {
     protected abstract double calculatePrice(Vehicle vehicle, long minutes);
 
     public abstract String getName();
+
+    @Override
+    public String toString() {
+        return getName();
+    }
 }
