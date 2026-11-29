@@ -5,9 +5,10 @@ import com.gsdagustavo.model.exception.InvalidValueException;
 import com.gsdagustavo.model.statement.StatementEntry;
 import com.gsdagustavo.model.util.MoneyUtils;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class CreditPortfolioRecharge implements StatementEntry {
+public class CreditPortfolioRecharge implements StatementEntry, Serializable {
     private final LocalDateTime rechargedAt;
     private final double value;
 

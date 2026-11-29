@@ -7,7 +7,9 @@ import com.gsdagustavo.model.exception.VehicleInMaintenanceException;
 import com.gsdagustavo.model.exception.VehicleNotInMaintenanceException;
 import com.gsdagustavo.model.exception.VehicleNotInUseException;
 
-public abstract class Vehicle {
+import java.io.Serializable;
+
+public abstract class Vehicle implements Serializable {
     private final String code;
     private final String model;
     private VehicleStatus vehicleStatus;

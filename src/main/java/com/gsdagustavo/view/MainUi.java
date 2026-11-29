@@ -1,12 +1,18 @@
 package com.gsdagustavo.view;
 
+import com.gsdagustavo.file.StationPersistence;
+import com.gsdagustavo.file.UserPersistence;
 import com.gsdagustavo.model.system.GiroBluSystem;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.GridLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.IOException;
 
 public class MainUi extends JFrame {
     private GiroBluSystem system;
@@ -32,6 +38,18 @@ public class MainUi extends JFrame {
         btnUser.addActionListener(e -> new UserUi(system).setVisible(true));
         btnFleet.addActionListener(e -> new FleetUi(system).setVisible(true));
         btnBilling.addActionListener(e -> new BillingUi(system).setVisible(true));
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                try {
+                    StationPersistence.save(system.getStations());
+                    UserPersistence.save(system.getUsers());
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(MainUi.this, "Erro ao salvar os dados: " + ex.getMessage());
+                }
+            }
+        });
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(220, 220);

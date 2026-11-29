@@ -15,11 +15,12 @@ import com.gsdagustavo.model.travel.Travel;
 import com.gsdagustavo.model.util.MoneyUtils;
 import com.gsdagustavo.model.vehicle.Vehicle;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class User {
+public class User implements Serializable {
     private final String name;
     private final String email;
     private final Subscription subscription;

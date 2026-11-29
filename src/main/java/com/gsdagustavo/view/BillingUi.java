@@ -5,17 +5,8 @@ import com.gsdagustavo.model.report.BillingReport;
 import com.gsdagustavo.model.report.BillingReportLine;
 import com.gsdagustavo.model.system.GiroBluSystem;
 
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
+import javax.swing.*;
+import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
@@ -56,6 +47,7 @@ public class BillingUi extends JFrame {
 
         btnReport.addActionListener(e -> showReport());
         btnBack.addActionListener(e -> setVisible(false));
+
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         pack();

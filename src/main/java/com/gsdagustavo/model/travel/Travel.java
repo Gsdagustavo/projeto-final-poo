@@ -9,10 +9,11 @@ import com.gsdagustavo.model.station.Station;
 import com.gsdagustavo.model.subscription.Subscription;
 import com.gsdagustavo.model.vehicle.Vehicle;
 
+import java.io.Serializable;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-public class Travel implements StatementEntry {
+public class Travel implements StatementEntry, Serializable {
     private final Vehicle vehicle;
     private final Station originStation;
     private final LocalDateTime startDate;

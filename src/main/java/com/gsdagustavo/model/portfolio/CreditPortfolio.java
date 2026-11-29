@@ -3,11 +3,12 @@ package com.gsdagustavo.model.portfolio;
 import com.gsdagustavo.model.exception.InvalidValueException;
 import com.gsdagustavo.model.util.MoneyUtils;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CreditPortfolio {
+public class CreditPortfolio implements Serializable {
     public static final double MINIMUM_BALANCE_TO_TRAVEL = 5.0;
     private final List<CreditPortfolioRecharge> recharges;
     private double balance;

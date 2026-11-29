@@ -4,7 +4,9 @@ import com.gsdagustavo.model.exception.InvalidValueException;
 import com.gsdagustavo.model.util.MoneyUtils;
 import com.gsdagustavo.model.vehicle.Vehicle;
 
-public abstract class Subscription {
+import java.io.Serializable;
+
+public abstract class Subscription implements Serializable {
     public double calculatePriceToPay(Vehicle vehicle, long minutes) {
         if (vehicle == null) {
             throw new InvalidValueException("O veículo é obrigatório.");

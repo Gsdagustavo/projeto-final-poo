@@ -6,10 +6,11 @@ import com.gsdagustavo.model.exception.StationFullException;
 import com.gsdagustavo.model.exception.VehicleAlreadyInUseException;
 import com.gsdagustavo.model.vehicle.Vehicle;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Station {
+public class Station implements Serializable {
     private final int vacancies;
     private final String name;
     private final List<Vehicle> vehicles;

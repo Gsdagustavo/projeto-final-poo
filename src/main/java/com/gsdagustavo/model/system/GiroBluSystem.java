@@ -22,8 +22,12 @@ public class GiroBluSystem {
     private final List<User> users;
 
     public GiroBluSystem() {
-        this.stations = new ArrayList<>();
-        this.users = new ArrayList<>();
+        this(new ArrayList<>(), new ArrayList<>());
+    }
+
+    public GiroBluSystem(List<Station> stations, List<User> users) {
+        this.stations = stations;
+        this.users = users;
     }
 
     public List<Station> getStations() {
