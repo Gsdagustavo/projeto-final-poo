@@ -5,6 +5,7 @@ import com.gsdagustavo.model.statement.StatementLine;
 import com.gsdagustavo.model.system.GiroBluSystem;
 import com.gsdagustavo.model.travel.Travel;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -13,7 +14,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import java.awt.FlowLayout;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -49,42 +51,70 @@ public class UserUi extends JFrame {
 
         txaResult.setEditable(false);
 
-        JPanel pnlUser = new JPanel();
+        JPanel pnlUser = new JPanel(new GridLayout(0, 2, 5, 5));
+        pnlUser.setBorder(BorderFactory.createTitledBorder("Usuário"));
         pnlUser.add(new JLabel("E-mail do usuário:"));
         pnlUser.add(txtEmail);
-        pnlUser.add(new JLabel("(Data: " + DateInput.DATE_TIME_PATTERN + ")"));
+        pnlUser.add(new JLabel("Formato da data:"));
+        pnlUser.add(new JLabel(DateInput.DATE_TIME_PATTERN));
 
-        JPanel pnlRecharge = new JPanel();
-        pnlRecharge.add(new JLabel("Recarga - Data:"));
+        JPanel pnlRecharge = new JPanel(new GridLayout(0, 2, 5, 5));
+        pnlRecharge.setBorder(BorderFactory.createTitledBorder("Recarga"));
+        pnlRecharge.add(new JLabel("Data:"));
         pnlRecharge.add(txtRechargeDate);
         pnlRecharge.add(new JLabel("Valor (R$):"));
         pnlRecharge.add(txtRechargeValue);
+        pnlRecharge.add(new JLabel());
+        pnlRecharge.add(new JLabel());
+        pnlRecharge.add(new JLabel());
         pnlRecharge.add(btnRecharge);
 
-        JPanel pnlStart = new JPanel();
-        pnlStart.add(new JLabel("Início - Veículo:"));
+        JPanel pnlStart = new JPanel(new GridLayout(0, 2, 5, 5));
+        pnlStart.setBorder(BorderFactory.createTitledBorder("Início da viagem"));
+        pnlStart.add(new JLabel("Veículo:"));
         pnlStart.add(txtStartVehicleCode);
         pnlStart.add(new JLabel("Estação:"));
         pnlStart.add(txtStartStation);
         pnlStart.add(new JLabel("Data:"));
         pnlStart.add(txtStartDate);
+        pnlStart.add(new JLabel());
         pnlStart.add(btnStartTravel);
 
-        JPanel pnlFinish = new JPanel();
-        pnlFinish.add(new JLabel("Término - Estação:"));
+        JPanel pnlFinish = new JPanel(new GridLayout(0, 2, 5, 5));
+        pnlFinish.setBorder(BorderFactory.createTitledBorder("Término da viagem"));
+        pnlFinish.add(new JLabel("Estação:"));
         pnlFinish.add(txtFinishStation);
         pnlFinish.add(new JLabel("Data:"));
         pnlFinish.add(txtFinishDate);
+        pnlFinish.add(new JLabel());
+        pnlFinish.add(new JLabel());
+        pnlFinish.add(new JLabel());
         pnlFinish.add(btnFinishTravel);
 
-        setLayout(new FlowLayout());
-        add(pnlUser);
-        add(pnlRecharge);
-        add(pnlStart);
-        add(pnlFinish);
-        add(btnStatement);
-        add(new JScrollPane(txaResult));
-        add(btnBack);
+        JPanel pnlOperations = new JPanel(new GridLayout(1, 3, 5, 5));
+        pnlOperations.add(pnlRecharge);
+        pnlOperations.add(pnlStart);
+        pnlOperations.add(pnlFinish);
+
+        JPanel pnlTop = new JPanel(new BorderLayout(5, 5));
+        pnlTop.add(pnlUser, BorderLayout.NORTH);
+        pnlTop.add(pnlOperations, BorderLayout.CENTER);
+
+        JPanel pnlStatementButton = new JPanel();
+        pnlStatementButton.add(btnStatement);
+
+        JPanel pnlStatement = new JPanel(new BorderLayout(5, 5));
+        pnlStatement.setBorder(BorderFactory.createTitledBorder("Extrato"));
+        pnlStatement.add(pnlStatementButton, BorderLayout.NORTH);
+        pnlStatement.add(new JScrollPane(txaResult), BorderLayout.CENTER);
+
+        JPanel pnlBack = new JPanel();
+        pnlBack.add(btnBack);
+
+        setLayout(new BorderLayout(5, 5));
+        add(pnlTop, BorderLayout.NORTH);
+        add(pnlStatement, BorderLayout.CENTER);
+        add(pnlBack, BorderLayout.SOUTH);
 
         btnRecharge.addActionListener(e -> recharge());
         btnStartTravel.addActionListener(e -> startTravel());
@@ -93,7 +123,7 @@ public class UserUi extends JFrame {
         btnBack.addActionListener(e -> setVisible(false));
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setSize(720, 520);
+        pack();
     }
 
     private void recharge() {

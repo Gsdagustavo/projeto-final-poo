@@ -5,12 +5,13 @@ import com.gsdagustavo.model.system.GiroBluSystem;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import java.awt.FlowLayout;
+import javax.swing.SwingConstants;
+import java.awt.GridLayout;
 
 public class MainUi extends JFrame {
     private GiroBluSystem system;
 
-    private JLabel lblTitle = new JLabel("Painel de operação");
+    private JLabel lblTitle = new JLabel("Painel de operação", SwingConstants.CENTER);
     private JButton btnRegistration = new JButton("Cadastros");
     private JButton btnUser = new JButton("Usuário");
     private JButton btnFleet = new JButton("Frota");
@@ -20,7 +21,7 @@ public class MainUi extends JFrame {
         super("GiroBlu");
         this.system = system;
 
-        setLayout(new FlowLayout());
+        setLayout(new GridLayout(0, 1, 5, 5));
         add(lblTitle);
         add(btnRegistration);
         add(btnUser);
@@ -33,6 +34,6 @@ public class MainUi extends JFrame {
         btnBilling.addActionListener(e -> new BillingUi(system).setVisible(true));
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(180, 200);
+        setSize(220, 220);
     }
 }

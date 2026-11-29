@@ -11,6 +11,8 @@ import com.gsdagustavo.model.vehicle.ElectricScooter;
 import com.gsdagustavo.model.vehicle.MechanicalBicycle;
 import com.gsdagustavo.model.vehicle.Vehicle;
 
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -18,7 +20,8 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import java.awt.FlowLayout;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
 
 public class RegistrationUi extends JFrame {
     private GiroBluSystem system;
@@ -50,15 +53,17 @@ public class RegistrationUi extends JFrame {
         cmbUserPlan.addItem(new MonthlySubscription());
         cmbUserPlan.addItem(new StudentSubscription());
 
-        JPanel pnlStation = new JPanel();
-        pnlStation.add(new JLabel("Estação - Nome:"));
+        JPanel pnlStation = new JPanel(new GridLayout(0, 2, 5, 5));
+        pnlStation.setBorder(BorderFactory.createTitledBorder("Estação"));
+        pnlStation.add(new JLabel("Nome:"));
         pnlStation.add(txtStationName);
         pnlStation.add(new JLabel("Vagas:"));
         pnlStation.add(txtStationVacancies);
+        pnlStation.add(new JLabel());
         pnlStation.add(btnRegisterStation);
 
-        JPanel pnlVehicleFields = new JPanel();
-        pnlVehicleFields.add(new JLabel("Veículo - Código:"));
+        JPanel pnlVehicleFields = new JPanel(new GridLayout(0, 2, 5, 5));
+        pnlVehicleFields.add(new JLabel("Código:"));
         pnlVehicleFields.add(txtVehicleCode);
         pnlVehicleFields.add(new JLabel("Modelo:"));
         pnlVehicleFields.add(txtVehicleModel);
@@ -67,26 +72,35 @@ public class RegistrationUi extends JFrame {
         pnlVehicleFields.add(new JLabel("Bateria (%):"));
         pnlVehicleFields.add(txtVehicleBattery);
 
-        JPanel pnlVehicleButtons = new JPanel();
+        JPanel pnlVehicleButtons = new JPanel(new GridLayout(1, 3, 5, 5));
         pnlVehicleButtons.add(btnRegisterMechanicalBicycle);
         pnlVehicleButtons.add(btnRegisterElectricBicycle);
         pnlVehicleButtons.add(btnRegisterElectricScooter);
 
-        JPanel pnlUser = new JPanel();
-        pnlUser.add(new JLabel("Usuário - Nome:"));
+        JPanel pnlVehicle = new JPanel(new BorderLayout(5, 5));
+        pnlVehicle.setBorder(BorderFactory.createTitledBorder("Veículo"));
+        pnlVehicle.add(pnlVehicleFields, BorderLayout.CENTER);
+        pnlVehicle.add(pnlVehicleButtons, BorderLayout.SOUTH);
+
+        JPanel pnlUser = new JPanel(new GridLayout(0, 2, 5, 5));
+        pnlUser.setBorder(BorderFactory.createTitledBorder("Usuário"));
+        pnlUser.add(new JLabel("Nome:"));
         pnlUser.add(txtUserName);
         pnlUser.add(new JLabel("E-mail:"));
         pnlUser.add(txtUserEmail);
         pnlUser.add(new JLabel("Plano:"));
         pnlUser.add(cmbUserPlan);
+        pnlUser.add(new JLabel());
         pnlUser.add(btnRegisterUser);
 
-        setLayout(new FlowLayout());
+        JPanel pnlBack = new JPanel();
+        pnlBack.add(btnBack);
+
+        setLayout(new BoxLayout(getContentPane(), BoxLayout.Y_AXIS));
         add(pnlStation);
-        add(pnlVehicleFields);
-        add(pnlVehicleButtons);
+        add(pnlVehicle);
         add(pnlUser);
-        add(btnBack);
+        add(pnlBack);
 
         btnRegisterStation.addActionListener(e -> registerStation());
         btnRegisterMechanicalBicycle.addActionListener(e -> registerMechanicalBicycle());
@@ -96,7 +110,7 @@ public class RegistrationUi extends JFrame {
         btnBack.addActionListener(e -> setVisible(false));
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setSize(700, 260);
+        pack();
     }
 
     private void registerStation() {

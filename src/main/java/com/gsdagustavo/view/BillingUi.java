@@ -5,6 +5,7 @@ import com.gsdagustavo.model.report.BillingReport;
 import com.gsdagustavo.model.report.BillingReportLine;
 import com.gsdagustavo.model.system.GiroBluSystem;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -13,7 +14,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
-import java.awt.FlowLayout;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
@@ -33,24 +35,30 @@ public class BillingUi extends JFrame {
 
         txaResult.setEditable(false);
 
-        JPanel pnlPeriod = new JPanel();
+        JPanel pnlPeriod = new JPanel(new GridLayout(0, 2, 5, 5));
+        pnlPeriod.setBorder(BorderFactory.createTitledBorder("Período"));
         pnlPeriod.add(new JLabel("Data inicial:"));
         pnlPeriod.add(txtStartDate);
         pnlPeriod.add(new JLabel("Data final:"));
         pnlPeriod.add(txtEndDate);
-        pnlPeriod.add(new JLabel("(Data: " + DateInput.DATE_PATTERN + ")"));
+        pnlPeriod.add(new JLabel("Formato da data:"));
+        pnlPeriod.add(new JLabel(DateInput.DATE_PATTERN));
+        pnlPeriod.add(new JLabel());
         pnlPeriod.add(btnReport);
 
-        setLayout(new FlowLayout());
-        add(pnlPeriod);
-        add(new JScrollPane(txaResult));
-        add(btnBack);
+        JPanel pnlBack = new JPanel();
+        pnlBack.add(btnBack);
+
+        setLayout(new BorderLayout(5, 5));
+        add(pnlPeriod, BorderLayout.NORTH);
+        add(new JScrollPane(txaResult), BorderLayout.CENTER);
+        add(pnlBack, BorderLayout.SOUTH);
 
         btnReport.addActionListener(e -> showReport());
         btnBack.addActionListener(e -> setVisible(false));
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setSize(560, 380);
+        pack();
     }
 
     private void showReport() {

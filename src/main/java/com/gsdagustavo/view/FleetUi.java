@@ -4,6 +4,7 @@ import com.gsdagustavo.model.exception.GiroBluException;
 import com.gsdagustavo.model.system.GiroBluSystem;
 import com.gsdagustavo.model.vehicle.Vehicle;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -12,7 +13,9 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.util.List;
 
 public class FleetUi extends JFrame {
@@ -35,26 +38,37 @@ public class FleetUi extends JFrame {
 
         txaResult.setEditable(false);
 
-        JPanel pnlVehicle = new JPanel();
-        pnlVehicle.add(new JLabel("Código do veículo:"));
-        pnlVehicle.add(txtVehicleCode);
+        JPanel pnlVehicleCode = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        pnlVehicleCode.add(new JLabel("Código do veículo:"));
+        pnlVehicleCode.add(txtVehicleCode);
 
-        JPanel pnlVehicleButtons = new JPanel();
+        JPanel pnlVehicleButtons = new JPanel(new GridLayout(1, 3, 5, 5));
         pnlVehicleButtons.add(btnSendToMaintenance);
         pnlVehicleButtons.add(btnReturnFromMaintenance);
         pnlVehicleButtons.add(btnRechargeBattery);
 
-        JPanel pnlStation = new JPanel();
+        JPanel pnlVehicle = new JPanel(new BorderLayout(5, 5));
+        pnlVehicle.setBorder(BorderFactory.createTitledBorder("Veículo"));
+        pnlVehicle.add(pnlVehicleCode, BorderLayout.NORTH);
+        pnlVehicle.add(pnlVehicleButtons, BorderLayout.CENTER);
+
+        JPanel pnlStation = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        pnlStation.setBorder(BorderFactory.createTitledBorder("Veículos disponíveis"));
         pnlStation.add(new JLabel("Estação:"));
         pnlStation.add(txtStation);
         pnlStation.add(btnAvailableVehicles);
 
-        setLayout(new FlowLayout());
-        add(pnlVehicle);
-        add(pnlVehicleButtons);
-        add(pnlStation);
-        add(new JScrollPane(txaResult));
-        add(btnBack);
+        JPanel pnlTop = new JPanel(new BorderLayout(5, 5));
+        pnlTop.add(pnlVehicle, BorderLayout.NORTH);
+        pnlTop.add(pnlStation, BorderLayout.CENTER);
+
+        JPanel pnlBack = new JPanel();
+        pnlBack.add(btnBack);
+
+        setLayout(new BorderLayout(5, 5));
+        add(pnlTop, BorderLayout.NORTH);
+        add(new JScrollPane(txaResult), BorderLayout.CENTER);
+        add(pnlBack, BorderLayout.SOUTH);
 
         btnSendToMaintenance.addActionListener(e -> sendToMaintenance());
         btnReturnFromMaintenance.addActionListener(e -> returnFromMaintenance());
@@ -63,7 +77,7 @@ public class FleetUi extends JFrame {
         btnBack.addActionListener(e -> setVisible(false));
 
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setSize(660, 440);
+        pack();
     }
 
     private void sendToMaintenance() {
