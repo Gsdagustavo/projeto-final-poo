@@ -5,7 +5,6 @@ import com.gsdagustavo.model.station.Station;
 import com.gsdagustavo.model.subscription.SingleSubscription;
 import com.gsdagustavo.model.travel.Travel;
 import com.gsdagustavo.model.vehicle.MechanicalBicycle;
-import com.gsdagustavo.model.vehicle.Vehicle;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -61,7 +60,7 @@ class BillingReportTest {
 
     @Test
     void shouldAcceptTravelOnStartDate() {
-        Travel travel = createFinishedTravel(
+        final var travel = createFinishedTravel(
                 "B001",
                 LocalDateTime.of(2026, 11, 1, 10, 0)
         );
@@ -71,7 +70,7 @@ class BillingReportTest {
 
     @Test
     void shouldAcceptTravelOnEndDate() {
-        Travel travel = createFinishedTravel(
+        final var travel = createFinishedTravel(
                 "B001",
                 LocalDateTime.of(2026, 11, 30, 10, 0)
         );
@@ -81,7 +80,7 @@ class BillingReportTest {
 
     @Test
     void shouldAcceptTravelInsidePeriod() {
-        Travel travel = createFinishedTravel(
+        final var travel = createFinishedTravel(
                 "B001",
                 LocalDateTime.of(2026, 11, 15, 10, 0)
         );
@@ -91,7 +90,7 @@ class BillingReportTest {
 
     @Test
     void shouldRejectTravelBeforePeriod() {
-        Travel travel = createFinishedTravel(
+        final var travel = createFinishedTravel(
                 "B001",
                 LocalDateTime.of(2026, 10, 31, 10, 0)
         );
@@ -101,7 +100,7 @@ class BillingReportTest {
 
     @Test
     void shouldRejectTravelAfterPeriod() {
-        Travel travel = createFinishedTravel(
+        final var travel = createFinishedTravel(
                 "B001",
                 LocalDateTime.of(2026, 12, 1, 10, 0)
         );
@@ -116,10 +115,10 @@ class BillingReportTest {
 
     @Test
     void shouldRejectUnfinishedTravel() {
-        Vehicle vehicle = new MechanicalBicycle("B001", "Urban");
-        Station origin = new Station("Central", 5);
+        final var vehicle = new MechanicalBicycle("B001", "Urban");
+        final var origin = new Station("Central", 5);
 
-        Travel travel = new Travel(
+        final var travel = new Travel(
                 vehicle,
                 origin,
                 LocalDateTime.of(2026, 11, 15, 10, 0)
@@ -130,7 +129,7 @@ class BillingReportTest {
 
     @Test
     void shouldAddFinishedTravelToReport() {
-        Travel travel = createFinishedTravel(
+        final var travel = createFinishedTravel(
                 "B001",
                 LocalDateTime.of(2026, 11, 15, 10, 0)
         );
@@ -144,12 +143,12 @@ class BillingReportTest {
 
     @Test
     void shouldGroupTravelsOfSameVehicleType() {
-        Travel firstTravel = createFinishedTravel(
+        final var firstTravel = createFinishedTravel(
                 "B001",
                 LocalDateTime.of(2026, 11, 10, 10, 0)
         );
 
-        Travel secondTravel = createFinishedTravel(
+        final var secondTravel = createFinishedTravel(
                 "B002",
                 LocalDateTime.of(2026, 11, 15, 10, 0)
         );
@@ -165,7 +164,7 @@ class BillingReportTest {
 
     @Test
     void shouldNotAddTravelOutsideReportPeriod() {
-        Travel travel = createFinishedTravel(
+        final var travel = createFinishedTravel(
                 "B001",
                 LocalDateTime.of(2026, 10, 31, 10, 0)
         );
@@ -181,10 +180,10 @@ class BillingReportTest {
 
     @Test
     void shouldNotAddUnfinishedTravel() {
-        Vehicle vehicle = new MechanicalBicycle("B001", "Urban");
-        Station origin = new Station("Central", 5);
+        final var vehicle = new MechanicalBicycle("B001", "Urban");
+        final var origin = new Station("Central", 5);
 
-        Travel travel = new Travel(
+        final var travel = new Travel(
                 vehicle,
                 origin,
                 LocalDateTime.of(2026, 11, 15, 10, 0)
@@ -199,14 +198,14 @@ class BillingReportTest {
     }
 
     private Travel createFinishedTravel(String code, LocalDateTime endDate) {
-        Vehicle vehicle = new MechanicalBicycle(code, "Urban");
-        Station origin = new Station("Central", 5);
-        Station destination = new Station("University", 5);
+        final var vehicle = new MechanicalBicycle(code, "Urban");
+        final var origin = new Station("Central", 5);
+        final var destination = new Station("University", 5);
 
         origin.storeVehicle(vehicle);
         origin.takeVehicle(code);
 
-        Travel travel = new Travel(
+        final var travel = new Travel(
                 vehicle,
                 origin,
                 endDate.minusMinutes(10)

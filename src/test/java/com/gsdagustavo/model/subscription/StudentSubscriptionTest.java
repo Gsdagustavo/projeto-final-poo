@@ -14,28 +14,28 @@ class StudentSubscriptionTest {
 
     @Test
     void shouldApplyFiftyPercentDiscountToMechanicalBicycle() {
-        MechanicalBicycle bicycle = new MechanicalBicycle("B001", "Urban");
+        final var bicycle = new MechanicalBicycle("B001", "Urban");
 
         assertEquals(1.25, subscription.calculatePriceToPay(bicycle, 10), 0.001);
     }
 
     @Test
     void shouldApplyFiftyPercentDiscountToElectricBicycle() {
-        ElectricBicycle bicycle = new ElectricBicycle("E001", "Urban", 80);
+        final var bicycle = new ElectricBicycle("E001", "Urban", 80);
 
         assertEquals(1.75, subscription.calculatePriceToPay(bicycle, 5), 0.001);
     }
 
     @Test
     void shouldNotApplyDiscountToElectricScooter() {
-        ElectricScooter scooter = new ElectricScooter("S001", "Urban", 80);
+        final var scooter = new ElectricScooter("S001", "Urban", 80);
 
         assertEquals(5.00, subscription.calculatePriceToPay(scooter, 5), 0.001);
     }
 
     @Test
     void shouldApplyDiscountToUnlockingFee() {
-        MechanicalBicycle bicycle = new MechanicalBicycle("B001", "Urban");
+        final var bicycle = new MechanicalBicycle("B001", "Urban");
 
         assertEquals(0.50, subscription.calculatePriceToPay(bicycle, 0), 0.001);
     }
@@ -50,7 +50,7 @@ class StudentSubscriptionTest {
 
     @Test
     void shouldNotCalculatePriceWithNegativeMinutes() {
-        MechanicalBicycle bicycle = new MechanicalBicycle("B001", "Urban");
+        final var bicycle = new MechanicalBicycle("B001", "Urban");
 
         assertThrows(
                 InvalidValueException.class,

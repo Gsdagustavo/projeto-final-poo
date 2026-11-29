@@ -27,7 +27,7 @@ public class CreditPortfolioRecharge implements StatementEntry, Serializable {
         if (rechargedAt == null) {
             throw new InvalidDateException("A data e hora da recarga são obrigatórias.");
         }
-        double roundedValue = MoneyUtils.round(value);
+        final var roundedValue = MoneyUtils.round(value);
         if (roundedValue <= 0) {
             throw new InvalidValueException("O valor da recarga deve ser positivo.");
         }

@@ -6,12 +6,9 @@ import com.gsdagustavo.model.exception.InvalidValueException;
 import com.gsdagustavo.model.exception.NoTravelInProgressException;
 import com.gsdagustavo.model.exception.TravelInProgressException;
 import com.gsdagustavo.model.exception.StationFullException;
-import com.gsdagustavo.model.portfolio.CreditPortfolioRecharge;
 import com.gsdagustavo.model.station.Station;
 import com.gsdagustavo.model.subscription.SingleSubscription;
-import com.gsdagustavo.model.travel.Travel;
 import com.gsdagustavo.model.vehicle.MechanicalBicycle;
-import com.gsdagustavo.model.vehicle.Vehicle;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -33,7 +30,7 @@ class UserTest {
         origin = new Station("Central", 5);
         destination = new Station("University", 5);
 
-        Vehicle vehicle = new MechanicalBicycle("B001", "Urban");
+        final var vehicle = new MechanicalBicycle("B001", "Urban");
         startDate = LocalDateTime.of(2026, 11, 29, 10, 0);
 
         origin.storeVehicle(vehicle);
@@ -73,7 +70,7 @@ class UserTest {
 
     @Test
     void shouldRechargeCreditPortfolio() {
-        CreditPortfolioRecharge recharge = user.recharge(startDate, 20.0);
+        final var recharge = user.recharge(startDate, 20.0);
 
         assertNotNull(recharge);
         assertEquals(20.0, user.getCreditPortfolio().getBalance());
@@ -100,7 +97,7 @@ class UserTest {
     void shouldStartTravelSuccessfully() {
         user.recharge(startDate, 20.0);
 
-        Travel travel = user.startTravel(origin, "B001", startDate);
+        final var travel = user.startTravel(origin, "B001", startDate);
 
         assertNotNull(travel);
         assertTrue(user.hasTravelInProgress());
@@ -150,8 +147,8 @@ class UserTest {
         user.recharge(startDate, 20.0);
         user.startTravel(origin, "B001", startDate);
 
-        LocalDateTime endDate = startDate.plusMinutes(10);
-        Travel finishedTravel = user.finishTravel(destination, endDate);
+        final var endDate = startDate.plusMinutes(10);
+        final var finishedTravel = user.finishTravel(destination, endDate);
 
         assertNotNull(finishedTravel);
         assertTrue(finishedTravel.isFinished());

@@ -83,7 +83,7 @@ public class Station implements Serializable {
      * @return the vehicles in the station that are available
      */
     public List<Vehicle> getAvailableVehicles() {
-        List<Vehicle> availableVehicles = new ArrayList<>();
+        final var availableVehicles = new ArrayList<Vehicle>();
         for (final var it : vehicles) {
             if (it.isAvailable()) {
                 availableVehicles.add(it);
@@ -118,7 +118,7 @@ public class Station implements Serializable {
      * @throws NotFoundException if the vehicle is not in the station
      */
     public Vehicle takeVehicle(String vehicleCode) throws NotFoundException {
-        Vehicle vehicle = findVehicle(vehicleCode);
+        final var vehicle = findVehicle(vehicleCode);
         if (vehicle == null) {
             throw new NotFoundException("O veículo " + vehicleCode + " não está na estação " + name + ".");
         }

@@ -47,7 +47,7 @@ public class CreditPortfolio implements Serializable {
      * @return the recharge
      */
     public CreditPortfolioRecharge recharge(LocalDateTime rechargedAt, double value) {
-        CreditPortfolioRecharge recharge = new CreditPortfolioRecharge(rechargedAt, value);
+        final var recharge = new CreditPortfolioRecharge(rechargedAt, value);
         recharges.add(recharge);
         this.balance = MoneyUtils.round(balance + recharge.getValue());
         return recharge;

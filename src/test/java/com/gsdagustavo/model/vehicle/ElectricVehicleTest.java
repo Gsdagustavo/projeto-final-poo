@@ -11,7 +11,7 @@ class ElectricVehicleTest {
 
     @Test
     void shouldCreateElectricVehicle() {
-        ElectricVehicle vehicle = new ElectricBicycle("E001", "Urban", 80);
+        final var vehicle = new ElectricBicycle("E001", "Urban", 80);
 
         assertEquals(80, vehicle.getBatteryPercentage());
     }
@@ -30,21 +30,21 @@ class ElectricVehicleTest {
 
     @Test
     void shouldAcceptZeroBattery() {
-        ElectricVehicle vehicle = new ElectricBicycle("E001", "Urban", 0);
+        final var vehicle = new ElectricBicycle("E001", "Urban", 0);
 
         assertEquals(0, vehicle.getBatteryPercentage());
     }
 
     @Test
     void shouldAcceptFullBattery() {
-        ElectricVehicle vehicle = new ElectricBicycle("E001", "Urban", 100);
+        final var vehicle = new ElectricBicycle("E001", "Urban", 100);
 
         assertEquals(100, vehicle.getBatteryPercentage());
     }
 
     @Test
     void shouldUnlockWithMinimumBattery() {
-        ElectricVehicle vehicle = new ElectricBicycle("E001", "Urban", 20);
+        final var vehicle = new ElectricBicycle("E001", "Urban", 20);
 
         vehicle.unlock();
 
@@ -53,7 +53,7 @@ class ElectricVehicleTest {
 
     @Test
     void shouldRejectUnlockWithInsufficientBattery() {
-        ElectricVehicle vehicle = new ElectricBicycle("E001", "Urban", 19);
+        final var vehicle = new ElectricBicycle("E001", "Urban", 19);
 
         assertThrows(ElectricVehicleChargeTooLowException.class,
                 vehicle::unlock);
@@ -61,7 +61,7 @@ class ElectricVehicleTest {
 
     @Test
     void shouldConsumeBatteryAfterUse() {
-        ElectricVehicle vehicle = new ElectricBicycle("E001", "Urban", 80);
+        final var vehicle = new ElectricBicycle("E001", "Urban", 80);
 
         vehicle.unlock();
         vehicle.finishUse(30);
@@ -79,7 +79,7 @@ class ElectricVehicleTest {
 
     @Test
     void shouldRechargeBatteryToOneHundred() {
-        ElectricVehicle vehicle = new ElectricBicycle("E001", "Urban", 40);
+        final var vehicle = new ElectricBicycle("E001", "Urban", 40);
 
         vehicle.rechargeBattery();
 
@@ -88,7 +88,7 @@ class ElectricVehicleTest {
 
     @Test
     void shouldRejectRechargeWhileInUse() {
-        ElectricVehicle vehicle = new ElectricBicycle("E001", "Urban", 80);
+        final var vehicle = new ElectricBicycle("E001", "Urban", 80);
 
         vehicle.unlock();
 
@@ -98,7 +98,7 @@ class ElectricVehicleTest {
 
     @Test
     void shouldIncludeBatteryInDescription() {
-        ElectricVehicle vehicle = new ElectricBicycle("E001", "Urban", 75);
+        final var vehicle = new ElectricBicycle("E001", "Urban", 75);
 
         assertTrue(vehicle.getDescription().contains("bateria: 75%"));
     }

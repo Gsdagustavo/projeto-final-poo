@@ -62,7 +62,7 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
      * @throws DuplicateRegistrationException if a station with this name already exists
      */
     public Station registerStation(String name, int vacancies) throws DuplicateRegistrationException {
-        Station station = new Station(name, vacancies);
+        final var station = new Station(name, vacancies);
         if (findStationOrNull(station.getName()) != null) {
             throw new DuplicateRegistrationException("Já existe uma estação com o nome " + station.getName() + ".");
         }
@@ -85,7 +85,7 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
         if (findVehicleOrNull(vehicle.getCode()) != null) {
             throw new DuplicateRegistrationException("Já existe um veículo com o código " + vehicle.getCode() + ".");
         }
-        Station station = findStation(stationName);
+        final var station = findStation(stationName);
         station.storeVehicle(vehicle);
     }
 
@@ -99,7 +99,7 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
      * @throws DuplicateRegistrationException if a user with this email already exists
      */
     public User registerUser(String name, String email, Subscription subscription) throws DuplicateRegistrationException {
-        User user = new User(name, email, subscription);
+        final var user = new User(name, email, subscription);
         if (findUserOrNull(user.getEmail()) != null) {
             throw new DuplicateRegistrationException("Já existe um usuário com o e-mail " + user.getEmail() + ".");
         }
@@ -115,7 +115,7 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
      * @throws NotFoundException if the station does not exist
      */
     public Station findStation(String name) throws NotFoundException {
-        Station station = findStationOrNull(name);
+        final var station = findStationOrNull(name);
         if (station == null) {
             throw new NotFoundException("Estação " + name + " não encontrada.");
         }
@@ -130,7 +130,7 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
      * @throws NotFoundException if the user does not exist
      */
     public User findUser(String email) throws NotFoundException {
-        User user = findUserOrNull(email);
+        final var user = findUserOrNull(email);
         if (user == null) {
             throw new NotFoundException("Usuário com e-mail " + email + " não encontrado.");
         }
@@ -145,7 +145,7 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
      * @throws NotFoundException if the vehicle does not exist
      */
     public Vehicle findVehicle(String code) throws NotFoundException {
-        Vehicle vehicle = findVehicleOrNull(code);
+        final var vehicle = findVehicleOrNull(code);
         if (vehicle == null) {
             throw new NotFoundException("Veículo " + code + " não encontrado.");
         }
@@ -174,8 +174,8 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
      * @return the started trip
      */
     public Travel startTravel(String email, String vehicleCode, String stationName, LocalDateTime startDate) {
-        User user = findUser(email);
-        Station station = findStation(stationName);
+        final var user = findUser(email);
+        final var station = findStation(stationName);
         return user.startTravel(station, vehicleCode, startDate);
     }
 
@@ -188,8 +188,8 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
      * @return the finished trip
      */
     public Travel finishTravel(String email, String stationName, LocalDateTime endDate) {
-        User user = findUser(email);
-        Station station = findStation(stationName);
+        final var user = findUser(email);
+        final var station = findStation(stationName);
         return user.finishTravel(station, endDate);
     }
 
@@ -244,7 +244,7 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
      * @return the report
      */
     public BillingReport getBillingReport(LocalDate startDate, LocalDate endDate) {
-        BillingReport report = new BillingReport(startDate, endDate);
+        final var report = new BillingReport(startDate, endDate);
         for (final var user : users) {
             for (final var travel : user.getFinishedTravels()) {
                 if (report.isInPeriod(travel)) {
@@ -284,7 +284,7 @@ public record GiroBluSystem(List<Station> stations, List<User> users) {
             return null;
         }
         for (final var station : stations) {
-            Vehicle vehicle = station.findVehicle(code);
+            final var vehicle = station.findVehicle(code);
             if (vehicle != null) {
                 return vehicle;
             }

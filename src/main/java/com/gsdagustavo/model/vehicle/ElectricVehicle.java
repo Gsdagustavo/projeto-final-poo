@@ -63,7 +63,7 @@ public abstract class ElectricVehicle extends Vehicle {
      */
     @Override
     protected void consumeEnergy(long minutes) {
-        long consumed = minutes * getBatteryUsagePercentagePerMinute();
+        final var consumed = minutes * getBatteryUsagePercentagePerMinute();
         if (consumed >= batteryPercentage) {
             this.batteryPercentage = 0;
         } else {

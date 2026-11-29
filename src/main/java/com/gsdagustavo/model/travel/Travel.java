@@ -77,8 +77,8 @@ public class Travel implements StatementEntry, Serializable {
             throw new StationFullException("A estação " + destinationStation.getName() + " está lotada.");
         }
 
-        long minutes = Duration.between(startDate, endDate).toMinutes();
-        double priceToPay = subscription.calculatePriceToPay(vehicle, minutes);
+        final var minutes = Duration.between(startDate, endDate).toMinutes();
+        final var priceToPay = subscription.calculatePriceToPay(vehicle, minutes);
 
         vehicle.finishUse(minutes);
         destinationStation.storeVehicle(vehicle);

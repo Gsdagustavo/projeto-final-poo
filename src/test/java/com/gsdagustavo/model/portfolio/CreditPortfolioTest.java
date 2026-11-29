@@ -12,14 +12,14 @@ class CreditPortfolioTest {
 
     @Test
     void shouldStartWithZeroBalance() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         assertEquals(0.0, portfolio.getBalance(), 0.001);
     }
 
     @Test
     void shouldRechargePortfolio() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         portfolio.recharge(LocalDateTime.now(), 50.0);
 
@@ -28,7 +28,7 @@ class CreditPortfolioTest {
 
     @Test
     void shouldRoundRechargeValue() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         portfolio.recharge(LocalDateTime.now(), 10.567);
 
@@ -37,7 +37,7 @@ class CreditPortfolioTest {
 
     @Test
     void shouldRejectRechargeWithZeroValue() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         assertThrows(InvalidValueException.class,
                 () -> portfolio.recharge(LocalDateTime.now(), 0.0));
@@ -45,7 +45,7 @@ class CreditPortfolioTest {
 
     @Test
     void shouldRejectRechargeWithNegativeValue() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         assertThrows(InvalidValueException.class,
                 () -> portfolio.recharge(LocalDateTime.now(), -10.0));
@@ -53,7 +53,7 @@ class CreditPortfolioTest {
 
     @Test
     void shouldRejectRechargeWithNullDate() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         assertThrows(InvalidDateException.class,
                 () -> portfolio.recharge(null, 10.0));
@@ -61,7 +61,7 @@ class CreditPortfolioTest {
 
     @Test
     void shouldDebitPortfolio() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         portfolio.recharge(LocalDateTime.now(), 50.0);
         portfolio.debit(20.0);
@@ -71,7 +71,7 @@ class CreditPortfolioTest {
 
     @Test
     void shouldRejectNegativeDebit() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         assertThrows(InvalidValueException.class,
                 () -> portfolio.debit(-10.0));
@@ -79,7 +79,7 @@ class CreditPortfolioTest {
 
     @Test
     void shouldAllowNegativeBalanceAfterDebit() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         portfolio.recharge(LocalDateTime.now(), 10.0);
         portfolio.debit(20.0);
@@ -89,7 +89,7 @@ class CreditPortfolioTest {
 
     @Test
     void shouldCheckMinimumBalanceForTravel() {
-        CreditPortfolio portfolio = new CreditPortfolio();
+        final var portfolio = new CreditPortfolio();
 
         assertFalse(portfolio.hasMinimumBalanceToTravel());
 

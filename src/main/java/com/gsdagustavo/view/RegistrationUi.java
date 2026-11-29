@@ -53,7 +53,7 @@ public class RegistrationUi extends JFrame {
         cmbUserPlan.addItem(new MonthlySubscription());
         cmbUserPlan.addItem(new StudentSubscription());
 
-        JPanel pnlStation = new JPanel(new GridLayout(0, 2, 5, 5));
+        final var pnlStation = new JPanel(new GridLayout(0, 2, 5, 5));
         pnlStation.setBorder(BorderFactory.createTitledBorder("Estação"));
         pnlStation.add(new JLabel("Nome:"));
         pnlStation.add(txtStationName);
@@ -62,7 +62,7 @@ public class RegistrationUi extends JFrame {
         pnlStation.add(new JLabel());
         pnlStation.add(btnRegisterStation);
 
-        JPanel pnlVehicleFields = new JPanel(new GridLayout(0, 2, 5, 5));
+        final var pnlVehicleFields = new JPanel(new GridLayout(0, 2, 5, 5));
         pnlVehicleFields.add(new JLabel("Código:"));
         pnlVehicleFields.add(txtVehicleCode);
         pnlVehicleFields.add(new JLabel("Modelo:"));
@@ -72,17 +72,17 @@ public class RegistrationUi extends JFrame {
         pnlVehicleFields.add(new JLabel("Bateria (%):"));
         pnlVehicleFields.add(txtVehicleBattery);
 
-        JPanel pnlVehicleButtons = new JPanel(new GridLayout(1, 3, 5, 5));
+        final var pnlVehicleButtons = new JPanel(new GridLayout(1, 3, 5, 5));
         pnlVehicleButtons.add(btnRegisterMechanicalBicycle);
         pnlVehicleButtons.add(btnRegisterElectricBicycle);
         pnlVehicleButtons.add(btnRegisterElectricScooter);
 
-        JPanel pnlVehicle = new JPanel(new BorderLayout(5, 5));
+        final var pnlVehicle = new JPanel(new BorderLayout(5, 5));
         pnlVehicle.setBorder(BorderFactory.createTitledBorder("Veículo"));
         pnlVehicle.add(pnlVehicleFields, BorderLayout.CENTER);
         pnlVehicle.add(pnlVehicleButtons, BorderLayout.SOUTH);
 
-        JPanel pnlUser = new JPanel(new GridLayout(0, 2, 5, 5));
+        final var pnlUser = new JPanel(new GridLayout(0, 2, 5, 5));
         pnlUser.setBorder(BorderFactory.createTitledBorder("Usuário"));
         pnlUser.add(new JLabel("Nome:"));
         pnlUser.add(txtUserName);
@@ -93,7 +93,7 @@ public class RegistrationUi extends JFrame {
         pnlUser.add(new JLabel());
         pnlUser.add(btnRegisterUser);
 
-        JPanel pnlBack = new JPanel();
+        final var pnlBack = new JPanel();
         pnlBack.add(btnBack);
 
         setLayout(new BoxLayout(getContentPane(), BoxLayout.Y_AXIS));
@@ -115,7 +115,7 @@ public class RegistrationUi extends JFrame {
 
     private void registerStation() {
         try {
-            int vacancies = Integer.parseInt(txtStationVacancies.getText());
+            final var vacancies = Integer.parseInt(txtStationVacancies.getText());
             system.registerStation(txtStationName.getText(), vacancies);
             JOptionPane.showMessageDialog(this, "Estação cadastrada com sucesso.");
             txtStationName.setText("");
@@ -137,7 +137,7 @@ public class RegistrationUi extends JFrame {
 
     private void registerElectricBicycle() {
         try {
-            int battery = readBattery();
+            final var battery = readBattery();
             registerVehicle(new ElectricBicycle(txtVehicleCode.getText(), txtVehicleModel.getText(), battery));
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "A bateria deve ser um número inteiro entre 0 e 100.");
@@ -148,7 +148,7 @@ public class RegistrationUi extends JFrame {
 
     private void registerElectricScooter() {
         try {
-            int battery = readBattery();
+            final var battery = readBattery();
             registerVehicle(new ElectricScooter(txtVehicleCode.getText(), txtVehicleModel.getText(), battery));
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "A bateria deve ser um número inteiro entre 0 e 100.");
@@ -171,7 +171,7 @@ public class RegistrationUi extends JFrame {
 
     private void registerUser() {
         try {
-            Subscription plan = (Subscription) cmbUserPlan.getSelectedItem();
+            final var plan = (Subscription) cmbUserPlan.getSelectedItem();
             system.registerUser(txtUserName.getText(), txtUserEmail.getText(), plan);
             JOptionPane.showMessageDialog(this, "Usuário cadastrado com sucesso.");
             txtUserName.setText("");

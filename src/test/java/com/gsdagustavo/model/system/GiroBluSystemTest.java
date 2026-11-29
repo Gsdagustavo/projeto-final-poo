@@ -2,20 +2,13 @@ package com.gsdagustavo.model.system;
 
 import com.gsdagustavo.model.exception.DuplicateRegistrationException;
 import com.gsdagustavo.model.exception.NotFoundException;
-import com.gsdagustavo.model.portfolio.CreditPortfolioRecharge;
-import com.gsdagustavo.model.report.BillingReport;
-import com.gsdagustavo.model.station.Station;
 import com.gsdagustavo.model.subscription.SingleSubscription;
-import com.gsdagustavo.model.user.User;
 import com.gsdagustavo.model.vehicle.ElectricBicycle;
 import com.gsdagustavo.model.vehicle.MechanicalBicycle;
-import com.gsdagustavo.model.vehicle.Vehicle;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -32,7 +25,7 @@ class GiroBluSystemTest {
 
     @Test
     void shouldRegisterStation() {
-        Station station = system.registerStation("Central", 10);
+        final var station = system.registerStation("Central", 10);
 
         assertNotNull(station);
         assertEquals("Central", station.getName());
@@ -52,7 +45,7 @@ class GiroBluSystemTest {
     @Test
     void shouldRegisterVehicleAtStation() {
         system.registerStation("Central", 10);
-        Vehicle vehicle = new MechanicalBicycle("B001", "Urban");
+        final var vehicle = new MechanicalBicycle("B001", "Urban");
 
         system.registerVehicle(vehicle, "Central");
 
@@ -89,7 +82,7 @@ class GiroBluSystemTest {
 
     @Test
     void shouldNotRegisterVehicleAtUnknownStation() {
-        Vehicle vehicle = new MechanicalBicycle("B001", "Urban");
+        final var vehicle = new MechanicalBicycle("B001", "Urban");
 
         assertThrows(
                 NotFoundException.class,
@@ -99,7 +92,7 @@ class GiroBluSystemTest {
 
     @Test
     void shouldRegisterUser() {
-        User user = system.registerUser(
+        final var user = system.registerUser(
                 "John",
                 "john@example.com",
                 new SingleSubscription()
@@ -129,7 +122,7 @@ class GiroBluSystemTest {
 
     @Test
     void shouldFindStationIgnoringCaseAndSpaces() {
-        Station station = system.registerStation("Central", 10);
+        final var station = system.registerStation("Central", 10);
 
         assertSame(station, system.findStation(" central "));
     }
@@ -144,7 +137,7 @@ class GiroBluSystemTest {
 
     @Test
     void shouldFindUserIgnoringCaseAndSpaces() {
-        User user = system.registerUser(
+        final var user = system.registerUser(
                 "John",
                 "john@example.com",
                 new SingleSubscription()
@@ -164,7 +157,7 @@ class GiroBluSystemTest {
     @Test
     void shouldFindVehicle() {
         system.registerStation("Central", 10);
-        Vehicle vehicle = new MechanicalBicycle("B001", "Urban");
+        final var vehicle = new MechanicalBicycle("B001", "Urban");
         system.registerVehicle(vehicle, "Central");
 
         assertSame(vehicle, system.findVehicle("B001"));
@@ -186,7 +179,7 @@ class GiroBluSystemTest {
                 new SingleSubscription()
         );
 
-        CreditPortfolioRecharge recharge = system.rechargeUserCredits(
+        final var recharge = system.rechargeUserCredits(
                 "john@example.com",
                 startDate,
                 20.0
@@ -310,8 +303,7 @@ class GiroBluSystemTest {
     @Test
     void shouldRechargeVehicleBattery() {
         system.registerStation("Central", 10);
-        ElectricBicycle vehicle =
-                new ElectricBicycle("EB001", "Electric", 50);
+        final var vehicle = new ElectricBicycle("EB001", "Electric", 50);
 
         system.registerVehicle(vehicle, "Central");
         system.rechargeVehicleBattery("EB001");
@@ -323,15 +315,14 @@ class GiroBluSystemTest {
     void shouldGetAvailableVehiclesAtStation() {
         system.registerStation("Central", 10);
 
-        Vehicle available = new MechanicalBicycle("B001", "Urban");
-        Vehicle inMaintenance = new MechanicalBicycle("B002", "Mountain");
+        final var available = new MechanicalBicycle("B001", "Urban");
+        final var inMaintenance = new MechanicalBicycle("B002", "Mountain");
 
         system.registerVehicle(available, "Central");
         system.registerVehicle(inMaintenance, "Central");
         system.sendVehicleToMaintenance("B002");
 
-        List<Vehicle> vehicles =
-                system.getAvailableVehicles("Central");
+        final var vehicles = system.getAvailableVehicles("Central");
 
         assertEquals(1, vehicles.size());
         assertTrue(vehicles.contains(available));
@@ -360,9 +351,9 @@ class GiroBluSystemTest {
 
     @Test
     void shouldGenerateEmptyBillingReport() {
-        LocalDate date = startDate.toLocalDate();
+        final var date = startDate.toLocalDate();
 
-        BillingReport report = system.getBillingReport(date, date);
+        final var report = system.getBillingReport(date, date);
 
         assertNotNull(report);
         assertEquals(0, report.getTotalTravelCount());
@@ -405,7 +396,7 @@ class GiroBluSystemTest {
                 startDate.plusMinutes(10)
         );
 
-        BillingReport report = system.getBillingReport(
+        final var report = system.getBillingReport(
                 startDate.toLocalDate(),
                 startDate.toLocalDate()
         );
@@ -450,7 +441,7 @@ class GiroBluSystemTest {
                 startDate.plusMinutes(10)
         );
 
-        BillingReport report = system.getBillingReport(
+        final var report = system.getBillingReport(
                 startDate.toLocalDate().plusDays(1),
                 startDate.toLocalDate().plusDays(2)
         );

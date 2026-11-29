@@ -1,9 +1,7 @@
 package com.gsdagustavo.view;
 
 import com.gsdagustavo.model.exception.GiroBluException;
-import com.gsdagustavo.model.statement.StatementLine;
 import com.gsdagustavo.model.system.GiroBluSystem;
-import com.gsdagustavo.model.travel.Travel;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -16,9 +14,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
-import java.util.List;
 
 public class UserUi extends JFrame {
     private static final String INVALID_DATE_MESSAGE = "Data inválida.";
@@ -51,14 +47,14 @@ public class UserUi extends JFrame {
 
         txaResult.setEditable(false);
 
-        JPanel pnlUser = new JPanel(new GridLayout(0, 2, 5, 5));
+        final var pnlUser = new JPanel(new GridLayout(0, 2, 5, 5));
         pnlUser.setBorder(BorderFactory.createTitledBorder("Usuário"));
         pnlUser.add(new JLabel("E-mail do usuário:"));
         pnlUser.add(txtEmail);
         pnlUser.add(new JLabel("Formato da data:"));
         pnlUser.add(new JLabel(DateInput.DATE_TIME_PATTERN));
 
-        JPanel pnlRecharge = new JPanel(new GridLayout(0, 2, 5, 5));
+        final var pnlRecharge = new JPanel(new GridLayout(0, 2, 5, 5));
         pnlRecharge.setBorder(BorderFactory.createTitledBorder("Recarga"));
         pnlRecharge.add(new JLabel("Data:"));
         pnlRecharge.add(txtRechargeDate);
@@ -69,7 +65,7 @@ public class UserUi extends JFrame {
         pnlRecharge.add(new JLabel());
         pnlRecharge.add(btnRecharge);
 
-        JPanel pnlStart = new JPanel(new GridLayout(0, 2, 5, 5));
+        final var pnlStart = new JPanel(new GridLayout(0, 2, 5, 5));
         pnlStart.setBorder(BorderFactory.createTitledBorder("Início da viagem"));
         pnlStart.add(new JLabel("Veículo:"));
         pnlStart.add(txtStartVehicleCode);
@@ -80,7 +76,7 @@ public class UserUi extends JFrame {
         pnlStart.add(new JLabel());
         pnlStart.add(btnStartTravel);
 
-        JPanel pnlFinish = new JPanel(new GridLayout(0, 2, 5, 5));
+        final var pnlFinish = new JPanel(new GridLayout(0, 2, 5, 5));
         pnlFinish.setBorder(BorderFactory.createTitledBorder("Término da viagem"));
         pnlFinish.add(new JLabel("Estação:"));
         pnlFinish.add(txtFinishStation);
@@ -91,24 +87,24 @@ public class UserUi extends JFrame {
         pnlFinish.add(new JLabel());
         pnlFinish.add(btnFinishTravel);
 
-        JPanel pnlOperations = new JPanel(new GridLayout(1, 3, 5, 5));
+        final var pnlOperations = new JPanel(new GridLayout(1, 3, 5, 5));
         pnlOperations.add(pnlRecharge);
         pnlOperations.add(pnlStart);
         pnlOperations.add(pnlFinish);
 
-        JPanel pnlTop = new JPanel(new BorderLayout(5, 5));
+        final var pnlTop = new JPanel(new BorderLayout(5, 5));
         pnlTop.add(pnlUser, BorderLayout.NORTH);
         pnlTop.add(pnlOperations, BorderLayout.CENTER);
 
-        JPanel pnlStatementButton = new JPanel();
+        final var pnlStatementButton = new JPanel();
         pnlStatementButton.add(btnStatement);
 
-        JPanel pnlStatement = new JPanel(new BorderLayout(5, 5));
+        final var pnlStatement = new JPanel(new BorderLayout(5, 5));
         pnlStatement.setBorder(BorderFactory.createTitledBorder("Extrato"));
         pnlStatement.add(pnlStatementButton, BorderLayout.NORTH);
         pnlStatement.add(new JScrollPane(txaResult), BorderLayout.CENTER);
 
-        JPanel pnlBack = new JPanel();
+        final var pnlBack = new JPanel();
         pnlBack.add(btnBack);
 
         setLayout(new BorderLayout(5, 5));
@@ -128,8 +124,8 @@ public class UserUi extends JFrame {
 
     private void recharge() {
         try {
-            LocalDateTime date = DateInput.parseDateTime(txtRechargeDate.getText());
-            double value = Double.parseDouble(txtRechargeValue.getText());
+            final var date = DateInput.parseDateTime(txtRechargeDate.getText());
+            final var value = Double.parseDouble(txtRechargeValue.getText());
             system.rechargeUserCredits(txtEmail.getText(), date, value);
             JOptionPane.showMessageDialog(this, "Recarga registrada com sucesso.");
             txtRechargeDate.setText("");
@@ -145,7 +141,7 @@ public class UserUi extends JFrame {
 
     private void startTravel() {
         try {
-            LocalDateTime date = DateInput.parseDateTime(txtStartDate.getText());
+            final var date = DateInput.parseDateTime(txtStartDate.getText());
             system.startTravel(txtEmail.getText(), txtStartVehicleCode.getText(), txtStartStation.getText(), date);
             JOptionPane.showMessageDialog(this, "Viagem iniciada com sucesso.");
             txtStartVehicleCode.setText("");
@@ -160,8 +156,8 @@ public class UserUi extends JFrame {
 
     private void finishTravel() {
         try {
-            LocalDateTime date = DateInput.parseDateTime(txtFinishDate.getText());
-            Travel travel = system.finishTravel(txtEmail.getText(), txtFinishStation.getText(), date);
+            final var date = DateInput.parseDateTime(txtFinishDate.getText());
+            final var travel = system.finishTravel(txtEmail.getText(), txtFinishStation.getText(), date);
             JOptionPane.showMessageDialog(this, "Viagem encerrada.\n"
                     + "Duração: " + travel.getDurationInMinutes() + " minutos\n"
                     + "Valor cobrado: " + String.format("R$ %.2f", travel.getPrice()));
@@ -176,12 +172,12 @@ public class UserUi extends JFrame {
 
     private void showStatement() {
         try {
-            List<StatementLine> lines = system.getStatement(txtEmail.getText());
+            final var lines = system.getStatement(txtEmail.getText());
             String text = "Extrato de " + txtEmail.getText() + "\n\n";
             if (lines.size() == 0) {
                 text += "Nenhum lançamento.\n";
             }
-            for (StatementLine line : lines) {
+            for (final var line : lines) {
                 String type = "Crédito";
                 if (!line.isCredit()) {
                     type = "Débito";

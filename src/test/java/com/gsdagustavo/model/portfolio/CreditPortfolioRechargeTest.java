@@ -12,9 +12,9 @@ class CreditPortfolioRechargeTest {
 
     @Test
     void shouldCreateRecharge() {
-        LocalDateTime date = LocalDateTime.now();
+        final var date = LocalDateTime.now();
 
-        CreditPortfolioRecharge recharge = new CreditPortfolioRecharge(date, 25.0);
+        final var recharge = new CreditPortfolioRecharge(date, 25.0);
 
         assertEquals(date, recharge.getRechargedAt());
         assertEquals(25.0, recharge.getValue(), 0.001);
@@ -22,7 +22,7 @@ class CreditPortfolioRechargeTest {
 
     @Test
     void shouldRoundRechargeValue() {
-        CreditPortfolioRecharge recharge = new CreditPortfolioRecharge(LocalDateTime.now(), 15.567);
+        final var recharge = new CreditPortfolioRecharge(LocalDateTime.now(), 15.567);
 
         assertEquals(15.57, recharge.getValue(), 0.001);
     }

@@ -10,7 +10,7 @@ public class StudentSubscription extends Subscription {
 
     @Override
     protected double calculatePrice(Vehicle vehicle, long minutes) {
-        double fullPrice = vehicle.calculateFullPrice(minutes);
+        final var fullPrice = vehicle.calculateFullPrice(minutes);
         if (vehicle.acceptsStudentDiscount()) {
             return fullPrice * (1 - DISCOUNT_PERCENTAGE);
         }

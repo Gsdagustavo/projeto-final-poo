@@ -49,7 +49,7 @@ public class BillingReport {
         if (travel == null || !travel.isFinished()) {
             return false;
         }
-        LocalDate travelDate = travel.getEndDate().toLocalDate();
+        final var travelDate = travel.getEndDate().toLocalDate();
         return !travelDate.isBefore(startDate) && !travelDate.isAfter(endDate);
     }
 
@@ -64,7 +64,7 @@ public class BillingReport {
             throw new InvalidDateException("A viagem não foi encerrada dentro do período do relatório.");
         }
 
-        String typeName = travel.getVehicle().getTypeName();
+        final var typeName = travel.getVehicle().getTypeName();
         BillingReportLine line = null;
         for (final var it : lines) {
             if (it.getVehicleTypeName().equals(typeName)) {

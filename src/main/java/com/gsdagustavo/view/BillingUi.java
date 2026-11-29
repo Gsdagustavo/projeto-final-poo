@@ -1,13 +1,10 @@
 package com.gsdagustavo.view;
 
 import com.gsdagustavo.model.exception.GiroBluException;
-import com.gsdagustavo.model.report.BillingReport;
-import com.gsdagustavo.model.report.BillingReportLine;
 import com.gsdagustavo.model.system.GiroBluSystem;
 
 import javax.swing.*;
 import java.awt.*;
-import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
 public class BillingUi extends JFrame {
@@ -26,7 +23,7 @@ public class BillingUi extends JFrame {
 
         txaResult.setEditable(false);
 
-        JPanel pnlPeriod = new JPanel(new GridLayout(0, 2, 5, 5));
+        final var pnlPeriod = new JPanel(new GridLayout(0, 2, 5, 5));
         pnlPeriod.setBorder(BorderFactory.createTitledBorder("Período"));
         pnlPeriod.add(new JLabel("Data inicial:"));
         pnlPeriod.add(txtStartDate);
@@ -37,7 +34,7 @@ public class BillingUi extends JFrame {
         pnlPeriod.add(new JLabel());
         pnlPeriod.add(btnReport);
 
-        JPanel pnlBack = new JPanel();
+        final var pnlBack = new JPanel();
         pnlBack.add(btnBack);
 
         setLayout(new BorderLayout(5, 5));
@@ -55,16 +52,16 @@ public class BillingUi extends JFrame {
 
     private void showReport() {
         try {
-            LocalDate startDate = DateInput.parseDate(txtStartDate.getText());
-            LocalDate endDate = DateInput.parseDate(txtEndDate.getText());
-            BillingReport report = system.getBillingReport(startDate, endDate);
+            final var startDate = DateInput.parseDate(txtStartDate.getText());
+            final var endDate = DateInput.parseDate(txtEndDate.getText());
+            final var report = system.getBillingReport(startDate, endDate);
 
             String text = "Faturamento de " + DateInput.format(report.getStartDate())
                     + " a " + DateInput.format(report.getEndDate()) + "\n\n";
             if (report.getLines().size() == 0) {
                 text += "Nenhuma viagem encerrada no período.\n";
             }
-            for (BillingReportLine line : report.getLines()) {
+            for (final var line : report.getLines()) {
                 text += line.getVehicleTypeName()
                         + " | Viagens: " + line.getTravelCount()
                         + " | Arrecadado: " + String.format("R$ %.2f", line.getTotalAmount())

@@ -2,7 +2,6 @@ package com.gsdagustavo.view;
 
 import com.gsdagustavo.model.exception.GiroBluException;
 import com.gsdagustavo.model.system.GiroBluSystem;
-import com.gsdagustavo.model.vehicle.Vehicle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -16,7 +15,6 @@ import javax.swing.JTextField;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.util.List;
 
 public class FleetUi extends JFrame {
     private GiroBluSystem system;
@@ -38,31 +36,31 @@ public class FleetUi extends JFrame {
 
         txaResult.setEditable(false);
 
-        JPanel pnlVehicleCode = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        final var pnlVehicleCode = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pnlVehicleCode.add(new JLabel("Código do veículo:"));
         pnlVehicleCode.add(txtVehicleCode);
 
-        JPanel pnlVehicleButtons = new JPanel(new GridLayout(1, 3, 5, 5));
+        final var pnlVehicleButtons = new JPanel(new GridLayout(1, 3, 5, 5));
         pnlVehicleButtons.add(btnSendToMaintenance);
         pnlVehicleButtons.add(btnReturnFromMaintenance);
         pnlVehicleButtons.add(btnRechargeBattery);
 
-        JPanel pnlVehicle = new JPanel(new BorderLayout(5, 5));
+        final var pnlVehicle = new JPanel(new BorderLayout(5, 5));
         pnlVehicle.setBorder(BorderFactory.createTitledBorder("Veículo"));
         pnlVehicle.add(pnlVehicleCode, BorderLayout.NORTH);
         pnlVehicle.add(pnlVehicleButtons, BorderLayout.CENTER);
 
-        JPanel pnlStation = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        final var pnlStation = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pnlStation.setBorder(BorderFactory.createTitledBorder("Veículos disponíveis"));
         pnlStation.add(new JLabel("Estação:"));
         pnlStation.add(txtStation);
         pnlStation.add(btnAvailableVehicles);
 
-        JPanel pnlTop = new JPanel(new BorderLayout(5, 5));
+        final var pnlTop = new JPanel(new BorderLayout(5, 5));
         pnlTop.add(pnlVehicle, BorderLayout.NORTH);
         pnlTop.add(pnlStation, BorderLayout.CENTER);
 
-        JPanel pnlBack = new JPanel();
+        final var pnlBack = new JPanel();
         pnlBack.add(btnBack);
 
         setLayout(new BorderLayout(5, 5));
@@ -109,12 +107,12 @@ public class FleetUi extends JFrame {
 
     private void showAvailableVehicles() {
         try {
-            List<Vehicle> vehicles = system.getAvailableVehicles(txtStation.getText());
+            final var vehicles = system.getAvailableVehicles(txtStation.getText());
             String text = "Veículos disponíveis em " + txtStation.getText() + "\n\n";
             if (vehicles.size() == 0) {
                 text += "Nenhum veículo disponível.\n";
             }
-            for (Vehicle vehicle : vehicles) {
+            for (final var vehicle : vehicles) {
                 text += vehicle.getDescription() + "\n";
             }
             txaResult.setText(text);

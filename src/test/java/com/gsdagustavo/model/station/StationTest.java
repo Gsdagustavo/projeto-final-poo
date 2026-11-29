@@ -5,7 +5,6 @@ import com.gsdagustavo.model.exception.NotFoundException;
 import com.gsdagustavo.model.exception.StationFullException;
 import com.gsdagustavo.model.exception.VehicleAlreadyInUseException;
 import com.gsdagustavo.model.vehicle.MechanicalBicycle;
-import com.gsdagustavo.model.vehicle.Vehicle;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,7 +13,7 @@ class StationTest {
 
     @Test
     void shouldCreateStation() {
-        Station station = new Station("Central", 5);
+        final var station = new Station("Central", 5);
 
         assertEquals("Central", station.getName());
         assertEquals(5, station.getTotalVacancies());
@@ -43,8 +42,8 @@ class StationTest {
 
     @Test
     void shouldStoreVehicle() {
-        Station station = new Station("Central", 5);
-        Vehicle bicycle = new MechanicalBicycle("B001", "Urban");
+        final var station = new Station("Central", 5);
+        final var bicycle = new MechanicalBicycle("B001", "Urban");
 
         station.storeVehicle(bicycle);
 
@@ -55,8 +54,8 @@ class StationTest {
 
     @Test
     void shouldNotStoreDuplicateVehicle() {
-        Station station = new Station("Central", 5);
-        Vehicle bicycle = new MechanicalBicycle("B001", "Urban");
+        final var station = new Station("Central", 5);
+        final var bicycle = new MechanicalBicycle("B001", "Urban");
 
         station.storeVehicle(bicycle);
         station.storeVehicle(bicycle);
@@ -66,17 +65,17 @@ class StationTest {
 
     @Test
     void shouldRejectNullVehicle() {
-        Station station = new Station("Central", 5);
+        final var station = new Station("Central", 5);
 
         assertThrows(InvalidValueException.class, () -> station.storeVehicle(null));
     }
 
     @Test
     void shouldRejectVehicleWhenStationIsFull() {
-        Station station = new Station("Central", 1);
+        final var station = new Station("Central", 1);
 
-        Vehicle first = new MechanicalBicycle("B001", "Urban");
-        Vehicle second = new MechanicalBicycle("B002", "Mountain");
+        final var first = new MechanicalBicycle("B001", "Urban");
+        final var second = new MechanicalBicycle("B002", "Mountain");
 
         station.storeVehicle(first);
 
@@ -85,8 +84,8 @@ class StationTest {
 
     @Test
     void shouldRejectVehicleThatIsInUse() {
-        Station station = new Station("Central", 5);
-        Vehicle bicycle = new MechanicalBicycle("B001", "Urban");
+        final var station = new Station("Central", 5);
+        final var bicycle = new MechanicalBicycle("B001", "Urban");
 
         bicycle.unlock();
 
@@ -95,8 +94,8 @@ class StationTest {
 
     @Test
     void shouldFindVehicleByCode() {
-        Station station = new Station("Central", 5);
-        Vehicle bicycle = new MechanicalBicycle("B001", "Urban");
+        final var station = new Station("Central", 5);
+        final var bicycle = new MechanicalBicycle("B001", "Urban");
 
         station.storeVehicle(bicycle);
 
@@ -105,26 +104,26 @@ class StationTest {
 
     @Test
     void shouldReturnNullWhenVehicleDoesNotExist() {
-        Station station = new Station("Central", 5);
+        final var station = new Station("Central", 5);
 
         assertNull(station.findVehicle("B999"));
     }
 
     @Test
     void shouldReturnNullWhenSearchingWithNullCode() {
-        Station station = new Station("Central", 5);
+        final var station = new Station("Central", 5);
 
         assertNull(station.findVehicle(null));
     }
 
     @Test
     void shouldTakeVehicleFromStation() {
-        Station station = new Station("Central", 5);
-        Vehicle bicycle = new MechanicalBicycle("B001", "Urban");
+        final var station = new Station("Central", 5);
+        final var bicycle = new MechanicalBicycle("B001", "Urban");
 
         station.storeVehicle(bicycle);
 
-        Vehicle takenVehicle = station.takeVehicle("B001");
+        final var takenVehicle = station.takeVehicle("B001");
 
         assertEquals(bicycle, takenVehicle);
         assertTrue(bicycle.isInUse());
@@ -133,15 +132,15 @@ class StationTest {
 
     @Test
     void shouldThrowExceptionWhenTakingUnknownVehicle() {
-        Station station = new Station("Central", 5);
+        final var station = new Station("Central", 5);
 
         assertThrows(NotFoundException.class, () -> station.takeVehicle("B999"));
     }
 
     @Test
     void shouldIdentifyFullStation() {
-        Station station = new Station("Central", 1);
-        Vehicle bicycle = new MechanicalBicycle("B001", "Urban");
+        final var station = new Station("Central", 1);
+        final var bicycle = new MechanicalBicycle("B001", "Urban");
 
         assertFalse(station.isFull());
 
@@ -152,10 +151,10 @@ class StationTest {
 
     @Test
     void shouldReturnOnlyAvailableVehicles() {
-        Station station = new Station("Central", 5);
+        final var station = new Station("Central", 5);
 
-        Vehicle available = new MechanicalBicycle("B001", "Urban");
-        Vehicle inMaintenance = new MechanicalBicycle("B002", "Mountain");
+        final var available = new MechanicalBicycle("B001", "Urban");
+        final var inMaintenance = new MechanicalBicycle("B002", "Mountain");
 
         station.storeVehicle(available);
         station.storeVehicle(inMaintenance);

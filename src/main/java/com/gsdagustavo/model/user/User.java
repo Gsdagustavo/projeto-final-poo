@@ -13,7 +13,6 @@ import com.gsdagustavo.model.station.Station;
 import com.gsdagustavo.model.subscription.Subscription;
 import com.gsdagustavo.model.travel.Travel;
 import com.gsdagustavo.model.util.MoneyUtils;
-import com.gsdagustavo.model.vehicle.Vehicle;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -142,7 +141,7 @@ public class User implements Serializable {
             throw new InsufficientBalanceException("Saldo insuficiente. É necessário ter pelo menos R$ 5,00 para iniciar uma viagem.");
         }
 
-        Vehicle vehicle = originStation.takeVehicle(vehicleCode);
+        final var vehicle = originStation.takeVehicle(vehicleCode);
         this.currentTravel = new Travel(vehicle, originStation, startDate);
         return currentTravel;
     }
@@ -160,7 +159,7 @@ public class User implements Serializable {
             throw new NoTravelInProgressException("O usuário não possui viagem em andamento.");
         }
 
-        Travel travel = currentTravel;
+        final var travel = currentTravel;
         travel.finish(destinationStation, endDate, subscription);
         creditPortfolio.debit(travel.getPrice());
         finishedTravels.add(travel);
@@ -174,7 +173,7 @@ public class User implements Serializable {
      * @return the statement lines, oldest first
      */
     public List<StatementLine> getStatement() {
-        List<StatementEntry> entries = new ArrayList<>();
+        final var entries = new ArrayList<StatementEntry>();
         for (final var it : creditPortfolio.getRecharges()) {
             entries.add(it);
         }
@@ -183,7 +182,7 @@ public class User implements Serializable {
         }
 
         for (int i = 1; i < entries.size(); i++) {
-            StatementEntry current = entries.get(i);
+            final var current = entries.get(i);
             int j = i - 1;
             while (j >= 0 && entries.get(j).getStatementDateTime().isAfter(current.getStatementDateTime())) {
                 entries.set(j + 1, entries.get(j));
@@ -192,7 +191,7 @@ public class User implements Serializable {
             entries.set(j + 1, current);
         }
 
-        List<StatementLine> lines = new ArrayList<>();
+        final var lines = new ArrayList<StatementLine>();
         double balance = 0;
         for (final var it : entries) {
             balance = MoneyUtils.round(balance + it.getStatementValue());

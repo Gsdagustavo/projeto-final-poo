@@ -11,7 +11,7 @@ import java.io.IOException;
 public class Main {
     static void main() {
         try {
-            GiroBluSystem system = new GiroBluSystem(StationPersistence.load(), UserPersistence.load());
+            final var system = new GiroBluSystem(StationPersistence.load(), UserPersistence.load());
             new MainUi(system).setVisible(true);
         } catch (IOException | ClassNotFoundException e) {
             JOptionPane.showMessageDialog(null, "Erro ao carregar os dados: " + e.getMessage());

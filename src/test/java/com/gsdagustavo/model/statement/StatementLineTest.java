@@ -10,27 +10,27 @@ class StatementLineTest {
 
     @Test
     void shouldIdentifyPositiveValueAsCredit() {
-        StatementEntry entry = createEntry(20.0);
+        final var entry = createEntry(20.0);
 
-        StatementLine line = new StatementLine(entry, 50.0);
+        final var line = new StatementLine(entry, 50.0);
 
         assertTrue(line.isCredit());
     }
 
     @Test
     void shouldIdentifyNegativeValueAsDebit() {
-        StatementEntry entry = createEntry(-10.0);
+        final var entry = createEntry(-10.0);
 
-        StatementLine line = new StatementLine(entry, 40.0);
+        final var line = new StatementLine(entry, 40.0);
 
         assertFalse(line.isCredit());
     }
 
     @Test
     void shouldIdentifyZeroValueAsCredit() {
-        StatementEntry entry = createEntry(0.0);
+        final var entry = createEntry(0.0);
 
-        StatementLine line = new StatementLine(entry, 50.0);
+        final var line = new StatementLine(entry, 50.0);
 
         assertTrue(line.isCredit());
     }

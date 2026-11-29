@@ -69,7 +69,7 @@ class TravelTest {
 
     @Test
     void shouldFinishTravelSuccessfully() {
-        LocalDateTime endDate = startDate.plusMinutes(10);
+        final var endDate = startDate.plusMinutes(10);
 
         travel.finish(
                 destination,
