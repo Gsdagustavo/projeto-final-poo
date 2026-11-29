@@ -43,8 +43,8 @@ public class MainUi extends JFrame {
             @Override
             public void windowClosing(WindowEvent e) {
                 try {
-                    StationPersistence.save(system.getStations());
-                    UserPersistence.save(system.getUsers());
+                    StationPersistence.save(system.stations());
+                    UserPersistence.save(system.users());
                 } catch (IOException ex) {
                     JOptionPane.showMessageDialog(MainUi.this, "Erro ao salvar os dados: " + ex.getMessage());
                 }

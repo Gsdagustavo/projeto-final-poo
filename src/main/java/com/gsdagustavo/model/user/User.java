@@ -20,6 +20,9 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * A user with a plan and a credit wallet. A user can have only one trip in progress.
+ */
 public class User implements Serializable {
     private final String name;
     private final String email;
@@ -28,6 +31,14 @@ public class User implements Serializable {
     private final List<Travel> finishedTravels;
     private Travel currentTravel;
 
+    /**
+     * Creates a user with an empty wallet.
+     *
+     * @param name         the user name
+     * @param email        the user email
+     * @param subscription the user plan
+     * @throws InvalidValueException if any value is invalid
+     */
     public User(String name, String email, Subscription subscription) {
         if (name == null || name.isBlank()) {
             throw new InvalidValueException("O nome do usuário é obrigatório.");
@@ -45,38 +56,78 @@ public class User implements Serializable {
         this.finishedTravels = new ArrayList<>();
     }
 
+    /**
+     * @return the user name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * @return the user email
+     */
     public String getEmail() {
         return email;
     }
 
+    /**
+     * @return the user plan
+     */
     public Subscription getSubscription() {
         return subscription;
     }
 
+    /**
+     * @return the user wallet
+     */
     public CreditPortfolio getCreditPortfolio() {
         return creditPortfolio;
     }
 
+    /**
+     * @return the trip in progress, or null if there is none
+     */
     public Travel getCurrentTravel() {
         return currentTravel;
     }
 
+    /**
+     * @return the finished trips
+     */
     public List<Travel> getFinishedTravels() {
         return finishedTravels;
     }
 
+    /**
+     * @return true if the user has a trip in progress
+     */
     public boolean hasTravelInProgress() {
         return currentTravel != null;
     }
 
+    /**
+     * Adds credits to the wallet.
+     *
+     * @param rechargedAt the date and time of the recharge
+     * @param value       the amount, must be positive
+     * @return the recharge
+     */
     public CreditPortfolioRecharge recharge(LocalDateTime rechargedAt, double value) {
         return creditPortfolio.recharge(rechargedAt, value);
     }
 
+    /**
+     * Starts a trip with a vehicle from a station.
+     *
+     * @param originStation the station where the vehicle is
+     * @param vehicleCode   the vehicle code
+     * @param startDate     the start date and time
+     * @return the started trip
+     * @throws InvalidValueException        if the station is null
+     * @throws InvalidDateException         if the date is null
+     * @throws TravelInProgressException    if the user already has a trip in progress
+     * @throws InsufficientBalanceException if the balance is below the minimum
+     */
     public Travel startTravel(Station originStation, String vehicleCode, LocalDateTime startDate) throws TravelInProgressException, InsufficientBalanceException {
         if (originStation == null) {
             throw new InvalidValueException("A estação de origem é obrigatória.");
@@ -96,6 +147,14 @@ public class User implements Serializable {
         return currentTravel;
     }
 
+    /**
+     * Finishes the trip in progress and takes the price from the wallet, even if the balance goes negative.
+     *
+     * @param destinationStation the station where the vehicle is returned
+     * @param endDate            the end date and time
+     * @return the finished trip
+     * @throws NoTravelInProgressException if the user has no trip in progress
+     */
     public Travel finishTravel(Station destinationStation, LocalDateTime endDate) throws NoTravelInProgressException {
         if (!hasTravelInProgress()) {
             throw new NoTravelInProgressException("O usuário não possui viagem em andamento.");
@@ -109,6 +168,11 @@ public class User implements Serializable {
         return travel;
     }
 
+    /**
+     * Builds the user statement: all recharges and finished trips sorted by date, each with the balance after it.
+     *
+     * @return the statement lines, oldest first
+     */
     public List<StatementLine> getStatement() {
         List<StatementEntry> entries = new ArrayList<>();
         for (final var it : creditPortfolio.getRecharges()) {

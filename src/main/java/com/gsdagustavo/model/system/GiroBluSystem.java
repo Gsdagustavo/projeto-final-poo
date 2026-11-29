@@ -17,27 +17,50 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GiroBluSystem {
-    private final List<Station> stations;
-    private final List<User> users;
-
+/**
+ * Main class of the business layer. Keeps the stations and users and has all the actions used by the screens.
+ */
+public record GiroBluSystem(List<Station> stations, List<User> users) {
+    /**
+     * Creates an empty system.
+     */
     public GiroBluSystem() {
         this(new ArrayList<>(), new ArrayList<>());
     }
 
-    public GiroBluSystem(List<Station> stations, List<User> users) {
-        this.stations = stations;
-        this.users = users;
+    /**
+     * Creates a system with existing data, like the data loaded from files.
+     *
+     * @param stations the stations
+     * @param users    the users
+     */
+    public GiroBluSystem {
     }
 
-    public List<Station> getStations() {
+    /**
+     * @return all stations
+     */
+    @Override
+    public List<Station> stations() {
         return stations;
     }
 
-    public List<User> getUsers() {
+    /**
+     * @return all users
+     */
+    @Override
+    public List<User> users() {
         return users;
     }
 
+    /**
+     * Registers a new station.
+     *
+     * @param name      the station name
+     * @param vacancies the number of spots
+     * @return the new station
+     * @throws DuplicateRegistrationException if a station with this name already exists
+     */
     public Station registerStation(String name, int vacancies) throws DuplicateRegistrationException {
         Station station = new Station(name, vacancies);
         if (findStationOrNull(station.getName()) != null) {
@@ -47,6 +70,14 @@ public class GiroBluSystem {
         return station;
     }
 
+    /**
+     * Registers a new vehicle in a station.
+     *
+     * @param vehicle     the vehicle
+     * @param stationName the station name
+     * @throws InvalidValueException          if the vehicle is null
+     * @throws DuplicateRegistrationException if a vehicle with this code already exists
+     */
     public void registerVehicle(Vehicle vehicle, String stationName) throws DuplicateRegistrationException {
         if (vehicle == null) {
             throw new InvalidValueException("O veículo é obrigatório.");
@@ -58,6 +89,15 @@ public class GiroBluSystem {
         station.storeVehicle(vehicle);
     }
 
+    /**
+     * Registers a new user.
+     *
+     * @param name         the user name
+     * @param email        the user email
+     * @param subscription the user plan
+     * @return the new user
+     * @throws DuplicateRegistrationException if a user with this email already exists
+     */
     public User registerUser(String name, String email, Subscription subscription) throws DuplicateRegistrationException {
         User user = new User(name, email, subscription);
         if (findUserOrNull(user.getEmail()) != null) {
@@ -67,6 +107,13 @@ public class GiroBluSystem {
         return user;
     }
 
+    /**
+     * Finds a station by name.
+     *
+     * @param name the station name
+     * @return the station
+     * @throws NotFoundException if the station does not exist
+     */
     public Station findStation(String name) throws NotFoundException {
         Station station = findStationOrNull(name);
         if (station == null) {
@@ -75,6 +122,13 @@ public class GiroBluSystem {
         return station;
     }
 
+    /**
+     * Finds a user by email.
+     *
+     * @param email the user email
+     * @return the user
+     * @throws NotFoundException if the user does not exist
+     */
     public User findUser(String email) throws NotFoundException {
         User user = findUserOrNull(email);
         if (user == null) {
@@ -83,6 +137,13 @@ public class GiroBluSystem {
         return user;
     }
 
+    /**
+     * Finds a vehicle by code, in the stations or in trips in progress.
+     *
+     * @param code the vehicle code
+     * @return the vehicle
+     * @throws NotFoundException if the vehicle does not exist
+     */
     public Vehicle findVehicle(String code) throws NotFoundException {
         Vehicle vehicle = findVehicleOrNull(code);
         if (vehicle == null) {
@@ -91,42 +152,97 @@ public class GiroBluSystem {
         return vehicle;
     }
 
+    /**
+     * Adds credits to a user wallet.
+     *
+     * @param email       the user email
+     * @param rechargedAt the date and time of the recharge
+     * @param value       the amount
+     * @return the recharge
+     */
     public CreditPortfolioRecharge rechargeUserCredits(String email, LocalDateTime rechargedAt, double value) {
         return findUser(email).recharge(rechargedAt, value);
     }
 
+    /**
+     * Starts a trip.
+     *
+     * @param email       the user email
+     * @param vehicleCode the vehicle code
+     * @param stationName the station where the vehicle is
+     * @param startDate   the start date and time
+     * @return the started trip
+     */
     public Travel startTravel(String email, String vehicleCode, String stationName, LocalDateTime startDate) {
         User user = findUser(email);
         Station station = findStation(stationName);
         return user.startTravel(station, vehicleCode, startDate);
     }
 
+    /**
+     * Finishes the trip in progress of a user.
+     *
+     * @param email       the user email
+     * @param stationName the station where the vehicle is returned
+     * @param endDate     the end date and time
+     * @return the finished trip
+     */
     public Travel finishTravel(String email, String stationName, LocalDateTime endDate) {
         User user = findUser(email);
         Station station = findStation(stationName);
         return user.finishTravel(station, endDate);
     }
 
+    /**
+     * Sends a vehicle to maintenance.
+     *
+     * @param vehicleCode the vehicle code
+     */
     public void sendVehicleToMaintenance(String vehicleCode) {
         findVehicle(vehicleCode).sendToMaintenance();
     }
 
+    /**
+     * Returns a vehicle from maintenance.
+     *
+     * @param vehicleCode the vehicle code
+     */
     public void returnVehicleFromMaintenance(String vehicleCode) {
         findVehicle(vehicleCode).returnFromMaintenance();
     }
 
+    /**
+     * Recharges the battery of a vehicle.
+     *
+     * @param vehicleCode the vehicle code
+     */
     public void rechargeVehicleBattery(String vehicleCode) {
         findVehicle(vehicleCode).rechargeBattery();
     }
 
+    /**
+     * @param stationName the station name
+     * @return the available vehicles in the station
+     */
     public List<Vehicle> getAvailableVehicles(String stationName) {
         return findStation(stationName).getAvailableVehicles();
     }
 
+    /**
+     * @param email the user email
+     * @return the user statement
+     */
     public List<StatementLine> getStatement(String email) {
         return findUser(email).getStatement();
     }
 
+    /**
+     * Builds the revenue report with all trips that ended in the period.
+     *
+     * @param startDate the first day of the period
+     * @param endDate   the last day of the period
+     * @return the report
+     */
     public BillingReport getBillingReport(LocalDate startDate, LocalDate endDate) {
         BillingReport report = new BillingReport(startDate, endDate);
         for (final var user : users) {

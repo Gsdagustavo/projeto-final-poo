@@ -10,11 +10,21 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * A station where vehicles are parked. It never holds more vehicles than its spots.
+ */
 public class Station implements Serializable {
     private final int vacancies;
     private final String name;
     private final List<Vehicle> vehicles;
 
+    /**
+     * Creates an empty station.
+     *
+     * @param name      the station name
+     * @param vacancies the number of spots
+     * @throws InvalidValueException if the name is empty or spots is not positive
+     */
     public Station(String name, int vacancies) {
         if (name == null || name.isBlank()) {
             throw new InvalidValueException("O nome da estação é obrigatório.");
@@ -27,30 +37,51 @@ public class Station implements Serializable {
         this.vehicles = new ArrayList<>();
     }
 
+    /**
+     * @return the station name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * @return the total number of spots
+     */
     public int getTotalVacancies() {
         return vacancies;
     }
 
+    /**
+     * @return the number of used spots
+     */
     public int getOccupiedVacancies() {
         return vehicles.size();
     }
 
+    /**
+     * @return the number of free spots
+     */
     public int getAvailableVacancies() {
         return vacancies - vehicles.size();
     }
 
+    /**
+     * @return true if there are no free spots
+     */
     public boolean isFull() {
         return vehicles.size() >= vacancies;
     }
 
+    /**
+     * @return all vehicles parked in the station
+     */
     public List<Vehicle> getVehicles() {
         return vehicles;
     }
 
+    /**
+     * @return the vehicles in the station that are available
+     */
     public List<Vehicle> getAvailableVehicles() {
         List<Vehicle> availableVehicles = new ArrayList<>();
         for (final var it : vehicles) {
@@ -61,6 +92,12 @@ public class Station implements Serializable {
         return availableVehicles;
     }
 
+    /**
+     * Finds a vehicle in the station.
+     *
+     * @param vehicleCode the vehicle code
+     * @return the vehicle, or null if it is not in the station
+     */
     public Vehicle findVehicle(String vehicleCode) {
         if (vehicleCode == null) {
             return null;
@@ -73,6 +110,13 @@ public class Station implements Serializable {
         return null;
     }
 
+    /**
+     * Unlocks a vehicle and removes it from the station.
+     *
+     * @param vehicleCode the vehicle code
+     * @return the unlocked vehicle
+     * @throws NotFoundException if the vehicle is not in the station
+     */
     public Vehicle takeVehicle(String vehicleCode) throws NotFoundException {
         Vehicle vehicle = findVehicle(vehicleCode);
         if (vehicle == null) {
@@ -83,6 +127,14 @@ public class Station implements Serializable {
         return vehicle;
     }
 
+    /**
+     * Parks a vehicle in the station. Does nothing if it is already there.
+     *
+     * @param vehicle the vehicle to park
+     * @throws InvalidValueException        if the vehicle is null
+     * @throws VehicleAlreadyInUseException if the vehicle is in use
+     * @throws StationFullException         if there are no free spots
+     */
     public void storeVehicle(Vehicle vehicle) throws StationFullException, VehicleAlreadyInUseException {
         if (vehicle == null) {
             throw new InvalidValueException("O veículo é obrigatório.");

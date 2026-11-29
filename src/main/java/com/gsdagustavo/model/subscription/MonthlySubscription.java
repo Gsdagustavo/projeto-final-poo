@@ -2,6 +2,9 @@ package com.gsdagustavo.model.subscription;
 
 import com.gsdagustavo.model.vehicle.Vehicle;
 
+/**
+ * Monthly plan: no unlocking fee and the first 15 minutes of each trip are free.
+ */
 public class MonthlySubscription extends Subscription {
     public static final int FREE_MINUTES = 15;
 
