@@ -12,11 +12,11 @@ public class DateInput {
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern(DATE_PATTERN);
 
     public static LocalDateTime parseDateTime(String text) {
-        return LocalDateTime.parse(text.trim(), DATE_TIME_FORMAT);
+        return LocalDateTime.parse(text, DATE_TIME_FORMAT);
     }
 
     public static LocalDate parseDate(String text) {
-        return LocalDate.parse(text.trim(), DATE_FORMAT);
+        return LocalDate.parse(text, DATE_FORMAT);
     }
 
     public static String format(LocalDateTime dateTime) {
